@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPPD Police Handbook - Procedures</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="tppd-logo.png" alt="TPPD Logo" class="sidebar-logo">
+            <h2>TPPD Handbook</h2>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="dashboard.html"><span class="icon">📊</span><span>Dashboard</span></a></li>
+            <li class="nav-item"><a href="handbook.html"><span class="icon">📖</span><span>Handbook</span></a></li>
+            <li class="nav-item"><a href="contraband.html"><span class="icon">🚫</span><span>Contraband Items</span></a></li>
+            <li class="nav-item"><a href="ranks.html"><span class="icon">⭐</span><span>Ranks & Structure</span></a></li>
+            <li class="nav-item active"><a href="procedures.html"><span class="icon">📋</span><span>Procedures</span></a></li>
+            <li class="nav-item"><a href="codes.html"><span class="icon">📻</span><span>Radio Codes</span></a></li>
+            <li class="nav-item"><a href="profile.html"><span class="icon">👤</span><span>My Profile</span></a></li>
+            <li class="nav-item"><a href="certs.html"><span class="icon">📜</span><span>Weapon Certs</span></a></li>
+            <li class="nav-divider">High Command</li>
+            <li class="nav-item highcom-only"><a href="admin.html"><span class="icon">⚙️</span><span>Admin Panel</span></a></li>
+            <li class="nav-item highcom-only"><a href="users.html"><span class="icon">👥</span><span>Manage Users</span></a></li>
+            <li class="nav-item highcom-only"><a href="edit.html"><span class="icon">✏️</span><span>Edit Handbook</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👮</div>
+                <div class="user-details">
+                    <p class="user-name">Officer Name</p>
+                    <p class="user-rank">Rank: Officer</p>
+                </div>
+            </div>
+            <button class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <header class="page-header">
+            <h1>📋 Standard Operating Procedures</h1>
+        </header>
+        
+        <div class="handbook-content">
+            <!-- Arrest Procedures -->
+            <div class="card">
+                <h2>🔒 Arrest Procedures</h2>
+                <div class="section-content">
+                    <p>When you arrest a criminal complete this checklist:</p>
+                    <ol>
+                        <li>Search the prisoner with <strong>/search</strong> while they are handcuffed to ensure there is no contraband on them</li>
+                        <li>Allow the prisoner to be uncuffed and pick up their legal belongings</li>
+                        <li>Handcuff the prisoner again and inform them of formal charges and length of sentence</li>
+                        <li>Use <strong>/case</strong> to charge the prisoner with the appropriate crimes</li>
+                    </ol>
+                    <div class="info-box">
+                        <p><strong>⚠️ Charge Limits:</strong></p>
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Max Fine: 75$ (with LT+ approval: 100$)</li>
+                            <li>Max Jail Time: 20 Minutes</li>
+                            <li>Max Bail: 20$</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vehicle Registration -->
+            <div class="card">
+                <h2>🚗 Registering Vehicles</h2>
+                <div class="section-content">
+                    <p>As an officer of the law, one of your duties is to register vehicles for civilians:</p>
+                    <ol>
+                        <li>First, there is a fee of <strong>5$</strong> to register any vehicle. Collect the fee via an invoice or cash.</li>
+                        <li>Ensure the person you are registering has a valid drivers license.</li>
+                        <li>Place the license plate on the vehicle in the PD group and type <strong>/register</strong> onto the plate.</li>
+                        <li>Check the registry to ensure the vehicle is registered and send the civilian on their way.</li>
+                    </ol>
+                    <p style="margin-top: 15px;"><strong>Command:</strong> To check all registered vehicles use <code>/vehicles</code></p>
+                </div>
+            </div>
+            
+            <!-- Property Registration -->
+            <div class="card">
+                <h2>🏠 Registering Properties</h2>
+                <div class="section-content">
+                    <p>As an officer of the law, one of your duties is to register properties:</p>
+                    <ol>
+                        <li>First, there is a <strong>5$ fee</strong> for registering properties. Collect the fee either via cash or via an invoice.</li>
+                        <li>Ensure the property has a deed fit for the building it is on.</li>
+                        <li>Place the property plate on the property tile next to the deed and type <strong>/register</strong>.</li>
+                        <li>The property is now registered and you may resume your duties.</li>
+                    </ol>
+                    <p style="margin-top: 15px;"><strong>Command:</strong> To check all registered properties use <code>/properties</code></p>
+                    <div class="info-box">
+                        <p><strong>Property Number Guide:</strong></p>
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Garage (01), Small apartment (02), Shop (03), Large apartment (04)</li>
+                            <li>1 story house (05), Office (06), 2 story house (07), Small factory (08)</li>
+                            <li>Hangar (09), Large factory (10), Farm (11), Mansion (12)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Impound Procedure -->
+            <div class="card">
+                <h2>🚫 Impound Procedure</h2>
+                <div class="section-content">
+                    <p>Impounds can occur on multiple occasions, such as not being registered. When impounding a vehicle:</p>
+                    <ol>
+                        <li>Put the reason in the <strong>/impound</strong> command for what the vehicle is being impounded for</li>
+                        <li>Use <strong>/impound</strong> to impound the vehicle</li>
+                        <li>Take a photo of it or of you holding a camera and screenshot it</li>
+                    </ol>
+                    <div class="info-box" style="border-left-color: var(--danger-red);">
+                        <p><strong>⚠️ Rules:</strong></p>
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>Only Corporal+ can impound vehicles</li>
+                            <li>Only impound vehicles that are OBSTRUCTING traffic such as a vehicle in the road</li>
+                            <li>If it is parked off-road do not impound it</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Housing Raid Operations -->
+            <div class="card">
+                <h2>🏠 Housing Raid Operations</h2>
+                <div class="section-content">
+                    <p>All housing raids must follow a standardized three-phase system:</p>
+                    
+                    <h3 style="color: var(--secondary-blue); margin-top: 20px;">Phase 1 - Manpower Phase (10 minutes)</h3>
+                    <ol>
+                        <li>All defenders must be brought inside the target property</li>
+                        <li>Officers may open or close doors as necessary, but no forced entry</li>
+                        <li>All lockers and storage containers remain inaccessible</li>
+                        <li>Police officers are permitted to leave and re-enter the designated raid radius</li>
+                        <li>No searching, breaching, or seizure activity may occur</li>
+                    </ol>
+                    
+                    <h3 style="color: var(--warning-orange); margin-top: 20px;">Phase 2 - Preparation Phase (10 minutes)</h3>
+                    <ol>
+                        <li>Position of all doors becomes fixed and doors may no longer be opened or closed</li>
+                        <li>Defenders are permitted to place only whitelisted and approved barricades</li>
+                        <li>Lockers become accessible</li>
+                        <li>Movement outside the raid radius is not permitted</li>
+                    </ol>
+                    
+                    <h3 style="color: var(--danger-red); margin-top: 20px;">Phase 3 - Raid Phase (15 minutes)</h3>
+                    <ol>
+                        <li>Doors may be opened</li>
+                        <li>Police are authorized to breach entrances using approved equipment</li>
+                        <li>All enforcement actions must occur within this time window</li>
+                    </ol>
+                    
+                    <div class="info-box" style="border-left-color: var(--danger-red);">
+                        <p><strong>⚠️ Operational Protocol:</strong></p>
+                        <ul style="margin: 10px 0 0 20px;">
+                            <li>A housing raid may only be conducted when a command-level officer is online</li>
+                            <li>Minimum of two marked police cruisers, battering ram, and appropriate long firearms required</li>
+                            <li>Establish fifteen-meter security perimeter surrounding the primary entrance</li>
+                            <li>A minimum of two officers must be assigned to perimeter duty</li>
+                            <li>Announce police presence: "Police, open the door" or "Police, search warrant"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Checkpoint Operations -->
+            <div class="card">
+                <h2>🚧 Checkpoint Operations</h2>
+                <div class="section-content">
+                    <p>When operating a checkpoint there are multiple steps and rules to follow:</p>
+                    <ol>
+                        <li>Ask the person kindly to step out of their vehicle and show them their drivers license</li>
+                        <li>Assess their belongings such as visible contraband, weaponry, and illegal clothing</li>
+                        <li>If they possess a firearm enquire for their license</li>
+                        <li>Have them surrender - type in <strong>/searchinventory</strong> on their person, and <strong>/ss</strong> on their vehicle</li>
+                        <li>If contraband is found, take actions according to the handbook and call for backup</li>
+                        <li>If no contraband is found on their person or in their vehicle open the checkpoint and let them go</li>
+                    </ol>
+                    <div class="info-box" style="border-left-color: var(--danger-red);">
+                        <p><strong>⚠️ CRITICAL:</strong> After finishing the operating of a checkpoint make sure you leave it open.</p>
+                        <p style="margin-top: 10px;"><strong>Most important:</strong> Always assess your surroundings for the fact that checkpoints are highly avoided/skipped by criminals. Do not attempt to approach the potential criminal evading checkpoints without a partner.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patrol Vehicle Requirements -->
+            <div class="card">
+                <h2>🚔 Patrol Vehicle Requirements</h2>
+                <div class="section-content">
+                    <p>The standard patrol vehicle of the TPPD is the Patrol Car. Your patrol car must include the following items:</p>
+                    <ul>
+                        <li>1 Gas Can</li>
+                        <li>Carjack</li>
+                        <li>Blowtorch</li>
+                        <li>Metal scrap to repair vehicle</li>
+                    </ul>
+                    <div class="info-box" style="border-left-color: var(--danger-red);">
+                        <p><strong>⚠️ WARNING:</strong> If the vehicle is damaged or destroyed on patrol for an unnecessary reason it will leave the officer liable to front the bill of the car.</p>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>Note:</strong> While you are on duty, in uniform, and actively working, you may not drive civilian vehicles. All police work is done within the police vehicle.</p>
+                </div>
+            </div>
+            
+            <!-- Bank Robbery Response -->
+            <div class="card">
+                <h2>🏦 Bank Robbery Response</h2>
+                <div class="section-content">
+                    <p>Response rules for Bank, Jewellery & Pawn Shop Robberies:</p>
+                    <ul>
+                        <li>You may only have a certain amount of police at scene which is <strong>1.5x the amount of criminals</strong> in the UI</li>
+                        <li>You may only show heavy aggression or use grenades/teargas/flashbangs after the <strong>10 minute</strong> timer mark</li>
+                        <li>If any civilians give communications to the suspects, the civilian may be charged with the crimes being committed</li>
+                        <li>You must prioritize the life of hostages, and roleplay and negotiate with the suspects</li>
+                        <li>Highest ranking officer will take primary and lead the bank robbery</li>
+                        <li>It is recommended at least 2 marked police vehicles on scene for cover, and in case suspects flee the scene</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Berry Sale Response -->
+            <div class="card">
+                <h2>📦 Berry Sale Response</h2>
+                <div class="section-content">
+                    <ul>
+                        <li>When the berry sale is announced they have <strong>15 minutes</strong> to deliver the shipment</li>
+                        <li>There is a set vehicle for the sales which looks like a criminal type armored bank truck, which may have a machine gun on the back</li>
+                        <li>During the 15 minutes you have to drive around and try to capture the shipment and detain the suspects</li>
+                        <li>You may <strong>NOT shoot on sight</strong> and you have to treat it as any roleplay scenario</li>
+                        <li>If unsuccessful in countering the shipment before it reaches the sell location, you still have a chance as the criminals have to defend the truck while it unloads</li>
+                        <li>At the start of the shipment where they pick up the car there is NPCs that they have to fight off - be aware of that</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- House Robbery Response -->
+            <div class="card">
+                <h2>🏠 House Robbery Response</h2>
+                <div class="section-content">
+                    <p>There are multiple NPC and player properties which are robbable across towns, and the map. You must patrol around to make sure we can catch these robberies.</p>
+                    
+                    <h3 style="color: var(--secondary-blue); margin-top: 15px;">Property Types</h3>
+                    <ul>
+                        <li><strong>Player houses:</strong> Significantly harder to rob than NPC houses</li>
+                        <li><strong>NPC houses:</strong> Store few loot items such as coin purses or low tier handguns</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--secondary-blue); margin-top: 15px;">Detection</h3>
+                    <p>The only way we get alerted of the robbery is if the robber creates too much noise such as walking or not crouching.</p>
+                    
+                    <h3 style="color: var(--secondary-blue); margin-top: 15px;">Approach Protocol</h3>
+                    <ol>
+                        <li>State your presence: "This is the Terrebonne Parish Police Department come out with your hands up"</li>
+                        <li>Before engaging in a firefight, try to de-escalate the situation</li>
+                        <li>Gain information on suspects whereabouts</li>
+                        <li>After take actions according to handbook</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Use of Force -->
+            <div class="card">
+                <h2>⚔️ Use of Force</h2>
+                <div class="section-content">
+                    <h3 style="color: var(--secondary-blue);">Non-Lethal Force</h3>
+                    <p>Non-Lethal force is used to de-escalate situations in which the suspect does not have a weapon present and is not engaged in physical violence. Non-Lethal force includes the use of your open hand or approved blunt melee weapons such as a police-issued baton. Non-lethal force is used to keep protesters away from restricted areas as well as in the transport or takedown of suspects.</p>
+                    
+                    <h3 style="color: var(--danger-red); margin-top: 20px;">Lethal Force</h3>
+                    <p>Lethal Force is used when a suspect has a weapon and is deemed a threat by the officer. Try to de-escalate the situation before using lethal force. Remember, an officer's primary weapon is his voice.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="login.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

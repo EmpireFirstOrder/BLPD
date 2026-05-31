@@ -1,0 +1,219 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "OWNER-001",
+      "password": "$2a$10$GblGMrHB0rusYVYJlje7dOkubdhGlfJnnJSkInH8ILFxO6w9sL6ui",
+      "badge": "#0001",
+      "name": "Owner Account",
+      "rank": "Lieutenant",
+      "email": "owner@tppd.local",
+      "profilePhoto": null,
+      "bio": "",
+      "contact": "",
+      "createdAt": "2026-05-30T23:42:10.694Z",
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "username": "Johnny",
+      "password": "$2a$10$q0bTFG8ovZ2f3y0ZM3hS6uGCrKVoXyowhb2K4W.zRGJ60Pj.f6kaq",
+      "badge": "SC-08",
+      "name": "Johnny Reb",
+      "rank": "Senior Corporal",
+      "email": "Johnny@tppd.local",
+      "profilePhoto": null,
+      "bio": "",
+      "contact": "",
+      "createdAt": "2026-05-31T01:19:54.346Z",
+      "isActive": true
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": 1780190824583,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T01:27:04.583Z",
+      "details": "Lieutenant Owner Account logged in"
+    },
+    {
+      "id": 1780190768179,
+      "action": "User Login",
+      "user": "Johnny",
+      "timestamp": "2026-05-31T01:26:08.179Z",
+      "details": "Senior Corporal Johnny Reb logged in"
+    },
+    {
+      "id": 1780190730791,
+      "action": "User Login",
+      "user": "Johnny",
+      "timestamp": "2026-05-31T01:25:30.791Z",
+      "details": "Senior Corporal Johnny Reb logged in"
+    },
+    {
+      "id": 1780190521934,
+      "action": "User Login",
+      "user": "Johnny",
+      "timestamp": "2026-05-31T01:22:01.934Z",
+      "details": "Senior Corporal Johnny Reb logged in"
+    },
+    {
+      "id": 1780190324276,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T01:18:44.276Z",
+      "details": "Lieutenant Owner Account logged in"
+    },
+    {
+      "id": 1780189529556,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T01:05:29.556Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780188021723,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:40:21.723Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780187947366,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:39:07.366Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780187122209,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:25:22.209Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780186862028,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:21:02.028Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780186529567,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:15:29.567Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780186307046,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:11:47.046Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780185949073,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:05:49.073Z",
+      "details": "Chief Owner Account logged in"
+    },
+    {
+      "id": 1780185896002,
+      "action": "User Login",
+      "user": "OWNER-001",
+      "timestamp": "2026-05-31T00:04:56.002Z",
+      "details": "Chief Owner Account logged in"
+    }
+  ],
+  "announcements": [
+    {
+      "id": 1780191268915,
+      "title": "New things",
+      "content": "Police Supply missions",
+      "author": "OWNER-001",
+      "date": "2026-05-31T01:34:28.915Z",
+      "important": true
+    },
+    {
+      "id": 1780187907703,
+      "title": "test",
+      "content": "test",
+      "author": "OWNER-001",
+      "date": "2026-05-31T00:38:27.703Z",
+      "important": true
+    }
+  ],
+  "certifications": [
+    {
+      "id": 1780188070779.7222,
+      "userId": 1,
+      "username": "OWNER-001",
+      "name": "Pistol Certification",
+      "type": "pistol",
+      "status": "approved",
+      "date": "2026-05-31",
+      "notes": "TEST",
+      "requestedAt": "2026-05-31T00:41:10.779Z"
+    },
+    {
+      "id": 1780188761017.614,
+      "userId": 1,
+      "username": "OWNER-001",
+      "name": "Shotgun Certification",
+      "type": "shotgun",
+      "status": "approved",
+      "date": "2026-05-31",
+      "notes": "let me get all of them",
+      "requestedAt": "2026-05-31T00:52:41.018Z"
+    },
+    {
+      "id": 1780188761018.7944,
+      "userId": 1,
+      "username": "OWNER-001",
+      "name": "Submachine Gun Certification",
+      "type": "smg",
+      "status": "denied",
+      "date": null,
+      "notes": "let me get all of them",
+      "requestedAt": "2026-05-31T00:52:41.018Z"
+    },
+    {
+      "id": 1780188761018.904,
+      "userId": 1,
+      "username": "OWNER-001",
+      "name": "Semi-Auto Rifle Certification",
+      "type": "semi-auto",
+      "status": "denied",
+      "date": null,
+      "notes": "let me get all of them",
+      "requestedAt": "2026-05-31T00:52:41.018Z"
+    },
+    {
+      "id": 1780188761018.574,
+      "userId": 1,
+      "username": "OWNER-001",
+      "name": "Automatic Rifle Certification",
+      "type": "auto-rifle",
+      "status": "approved",
+      "date": "2026-05-31",
+      "notes": "let me get all of them",
+      "requestedAt": "2026-05-31T00:52:41.018Z"
+    },
+    {
+      "id": 1780189568906.4067,
+      "userId": 1,
+      "username": "OWNER-001",
+      "name": "Submachine Gun Certification",
+      "type": "smg",
+      "status": "denied",
+      "date": null,
+      "notes": "test",
+      "requestedAt": "2026-05-31T01:06:08.906Z"
+    }
+  ],
+  "certRequests": []
+}

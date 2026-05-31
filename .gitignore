@@ -1,0 +1,6 @@
+node_modules/
+database.json
+OWNER-CREDENTIALS.txt
+LOGIN-INFO.txt
+.env
+*.log

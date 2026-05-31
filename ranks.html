@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPPD Police Handbook - Ranks & Structure</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .rank-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .rank-card.highcom {
+            border-left: 4px solid var(--accent-gold);
+        }
+        .rank-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .rank-badge {
+            font-size: 28px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-bg);
+            border-radius: 50%;
+        }
+        .rank-header h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+        .rank-body {
+            padding-left: 65px;
+        }
+        .rank-desc {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .rank-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .rank-meta span {
+            padding: 5px 12px;
+            background: var(--dark-bg);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .rank-permissions {
+            background: var(--dark-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .rank-permissions h4 {
+            margin: 0 0 10px 0;
+            color: var(--accent-gold);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .rank-permissions ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .rank-permissions li {
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .rank-permissions li.allowed {
+            color: var(--success-green);
+        }
+        .rank-permissions li.restricted {
+            color: var(--danger-red);
+        }
+        .weapons-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .weapon-item {
+            background: var(--dark-bg);
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .weapon-item .rank {
+            font-size: 12px;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+        .weapon-item .weapons {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .info-box {
+            background: var(--dark-bg);
+            border-left: 4px solid var(--secondary-blue);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        .info-box.warning {
+            border-left-color: var(--warning-orange);
+        }
+        .info-box.danger {
+            border-left-color: var(--danger-red);
+        }
+        .info-box p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="tppd-logo.png" alt="TPPD Logo" class="sidebar-logo">
+            <h2>TPPD Handbook</h2>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="dashboard.html"><span class="icon">📊</span><span>Dashboard</span></a></li>
+            <li class="nav-item"><a href="handbook.html"><span class="icon">📖</span><span>Handbook</span></a></li>
+            <li class="nav-item"><a href="contraband.html"><span class="icon">🚫</span><span>Contraband Items</span></a></li>
+            <li class="nav-item active"><a href="ranks.html"><span class="icon">⭐</span><span>Ranks & Structure</span></a></li>
+            <li class="nav-item"><a href="procedures.html"><span class="icon">📋</span><span>Procedures</span></a></li>
+            <li class="nav-item"><a href="codes.html"><span class="icon">📻</span><span>Radio Codes</span></a></li>
+            <li class="nav-item"><a href="profile.html"><span class="icon">👤</span><span>My Profile</span></a></li>
+            <li class="nav-item"><a href="certs.html"><span class="icon">📜</span><span>Certifications</span></a></li>
+            <li class="nav-divider">High Command</li>
+            <li class="nav-item highcom-only"><a href="admin.html"><span class="icon">⚙️</span><span>Admin Panel</span></a></li>
+            <li class="nav-item highcom-only"><a href="users.html"><span class="icon">👥</span><span>Manage Users</span></a></li>
+            <li class="nav-item highcom-only"><a href="edit.html"><span class="icon">✏️</span><span>Edit Handbook</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👮</div>
+                <div class="user-details">
+                    <p class="user-name">Officer Name</p>
+                    <p class="user-rank">Rank: Officer</p>
+                </div>
+            </div>
+            <button class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <header class="page-header">
+            <h1>⭐ Ranks & Structure</h1>
+        </header>
+        
+        <div class="contraband-content">
+            <!-- High Command Ranks -->
+            <div class="card" style="margin-bottom: 25px;">
+                <h2 style="color: var(--accent-gold); margin-bottom: 20px;">👨‍⚖️ High Command</h2>
+                
+                <!-- Chief -->
+                <div class="rank-card highcom" style="margin-bottom: 25px;">
+                    <div class="rank-header">
+                        <div class="rank-badge">⭐⭐⭐</div>
+                        <h2>Chief</h2>
+                    </div>
+                    <div class="rank-body">
+                        <p class="rank-desc">The Chief is the head of the TPPD. He conducts authorization for when raids can occur, hostage situations, busts, use of riot gear, etc. The Chief also deals with anything regarding Public Relations or hiring to specialized units.</p>
+                        <div class="rank-permissions">
+                            <h4>Permissions</h4>
+                            <ul>
+                                <li class="allowed">Full admin access</li>
+                                <li class="allowed">Conduct sting operations</li>
+                                <li class="allowed">All raid authorizations</li>
+                                <li class="allowed">Promote/demote all ranks</li>
+                                <li class="allowed">Manage all divisions</li>
+                                <li class="allowed">All weapon certifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Deputy Chief -->
+                <div class="rank-card highcom" style="margin-bottom: 25px;">
+                    <div class="rank-header">
+                        <div class="rank-badge">⭐⭐</div>
+                        <h2>Deputy Chief</h2>
+                    </div>
+                    <div class="rank-body">
+                        <p class="rank-desc">2nd In command of the TPPD. Has every authorization the Chief has.</p>
+                        <div class="rank-permissions">
+                            <h4>Permissions</h4>
+                            <ul>
+                                <li class="allowed">All Chief authorizations</li>
+                                <li class="allowed">Full admin access</li>
+                                <li class="allowed">All raid authorizations</li>
+                                <li class="allowed">Promote/demote all ranks</li>
+                                <li class="allowed">All weapon certifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Captain -->
+                <div class="rank-card highcom" style="margin-bottom: 25px;">
+                    <div class="rank-header">
+                        <div class="rank-badge">⭐</div>
+                        <h2>Captain</h2>
+                    </div>
+                    <div class="rank-body">
+                        <p class="rank-desc">The Captain can conduct authorization for raids. The Captain has the ability to promote and demote people, and the ability to reformat procedures and divisions if the Chief is not available.</p>
+                        <div class="rank-permissions">
+                            <h4>Permissions</h4>
+                            <ul>
+                                <li class="allowed">Raid authorization</li>
+                                <li class="allowed">Promote/demote all ranks</li>
+                                <li class="allowed">Reformat procedures and divisions</li>
+                                <li class="allowed">Admin access</li>
+                                <li class="allowed">All weapon certifications</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lieutenant -->
+                <div class="rank-card highcom" style="margin-bottom: 25px;">
+                    <div class="rank-header">
+                        <div class="rank-badge">🎖️</div>
+                        <h2>Lieutenant</h2>
+                    </div>
+                    <div class="rank-body">
+                        <p class="rank-desc">The Lieutenant can conduct authorization for raids. The Lieutenant has the ability to promote and demote people, and the ability to reformat procedures and divisions if the Chief is not available. First rank in high command.</p>
+                        <div class="rank-permissions">
+                            <h4>Permissions</h4>
+                            <ul>
+                                <li class="allowed">Raid authorization</li>
+                                <li class="allowed">Promote/demote all ranks</li>
+                                <li class="allowed">Reformat procedures and divisions</li>
+                                <li class="allowed">Authorize sting operations</li>
+                                <li class="allowed">All weapon certifications</li>
+                                <li class="allowed">Own Aston Police, Sentry Turret</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Field Ranks -->
+            <div class="card" style="margin-bottom: 25px;">
+                <h2 style="color: var(--secondary-blue); margin-bottom: 20px;">🎖️ Field Ranks</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                    <!-- Master Sergeant -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">🎖️</div>
+                            <h2>Master Sergeant</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">The Master Sergeant is a rank above Staff Sergeant. They are responsible for keeping the sergeants in line, and handling on the street reports of officers.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Staff Sergeant -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">🎖️</div>
+                            <h2>Staff Sergeant</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">Assists Master Sergeant, manages officers.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Sergeant -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">🎖️</div>
+                            <h2>Sergeant</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">A Sergeant can be in charge of one of the specialized units or stations around the county. First rank in the supervisor department.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patrol Ranks -->
+            <div class="card" style="margin-bottom: 25px;">
+                <h2 style="color: var(--success-green); margin-bottom: 20px;">👮 Patrol Ranks</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                    <!-- Senior Corporal -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">👮</div>
+                            <h2>Senior Corporal</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">Experienced corporal, mentors lower ranks.</p>
+                            <div class="info-box">
+                                <p><strong>Authorized Weapons:</strong> Automatic Rifles (Lewis Gun, BAR, Burton, Chauchat, FG-42, STG-44, Fedorov, PPK-42)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Corporal -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">👮</div>
+                            <h2>Corporal</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">May also become a training officer upon application and approval from either the Chief or Lieutenant.</p>
+                            <div class="info-box">
+                                <p><strong>Special:</strong> Can own Commodore Police vehicle</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Senior Patrolman -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">👮</div>
+                            <h2>Senior Patrolman</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">Veteran officer, mentors patrol.</p>
+                            <div class="info-box">
+                                <p><strong>Authorized Weapons:</strong> Submachine Guns/Semi-Automatic Rifle (MP-28, MP-38, Thompson, M1 Garand, Springfield)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Patrolman -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">👮</div>
+                            <h2>Patrolman</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">An officer is now fully certified and is now able to apply to specialized roles/divisions within the PD or stay in the General Duties/Gang unit policing division.</p>
+                            <div class="info-box">
+                                <p><strong>Authorized Weapons:</strong> Shotguns (Ithaca, Auto-5)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Probationary Officer -->
+                    <div class="rank-card">
+                        <div class="rank-header">
+                            <div class="rank-badge">🆕</div>
+                            <h2>Probationary Officer</h2>
+                        </div>
+                        <div class="rank-body">
+                            <p class="rank-desc">A Probationary Officer is an individual who has completed initial police training. May perform normal duties but will be under heavy scrutiny until they pass probation.</p>
+                            <div class="info-box warning">
+                                <p><strong>Warning:</strong> Subject to kick from PD with no reason. Under heavy scrutiny.</p>
+                            </div>
+                            <div class="info-box">
+                                <p><strong>Authorized Weapons:</strong> Pistols (Colt Peacemaker, Colt 1911, ETC)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Weapons Progression -->
+            <div class="card">
+                <h2 style="margin-bottom: 20px;">🔫 Weapons Progression Chart</h2>
+                <div class="weapons-list">
+                    <div class="weapon-item">
+                        <span class="rank">🆕 Recruit</span>
+                        <span class="weapons">Pistols</span>
+                    </div>
+                    <div class="weapon-item">
+                        <span class="rank">👮 Patrolman</span>
+                        <span class="weapons">Shotguns</span>
+                    </div>
+                    <div class="weapon-item">
+                        <span class="rank">👮 Senior Patrolman</span>
+                        <span class="weapons">SMG/Rifles</span>
+                    </div>
+                    <div class="weapon-item">
+                        <span class="rank">👮 Senior Corporal</span>
+                        <span class="weapons">Auto Rifles</span>
+                    </div>
+                </div>
+                <div class="info-box" style="margin-top: 20px;">
+                    <p><strong>Note:</strong> If you are a rank above the required rank to obtain a certification, you may keep an additional carry-on weapon (spare gun) in your police locker for use during high-risk scenarios.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="login.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

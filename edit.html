@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPPD Police Handbook - Edit Handbook</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .edit-mode .handbook-section { border: 2px dashed var(--secondary-blue); margin-bottom: 25px; }
+        .edit-mode .handbook-section:hover { border-color: var(--accent-gold); }
+        .edit-mode .section-content { padding: 15px; background: rgba(59, 130, 246, 0.05); border-radius: 8px; }
+        .editable-text { outline: none; min-height: 30px; padding: 8px; border-radius: 4px; transition: all 0.3s; }
+        .editable-text:focus { background: var(--dark-bg); box-shadow: 0 0 0 2px var(--secondary-blue); }
+        .editable-text[contenteditable="true"]:empty:before { content: 'Click to edit...'; color: var(--text-secondary); }
+        .save-indicator { position: fixed; bottom: 20px; right: 20px; padding: 12px 24px; border-radius: 8px; font-weight: 600; z-index: 1000; display: none; }
+        .save-indicator.show { display: block; animation: fadeIn 0.3s ease; }
+        .save-indicator.saving { background: var(--warning-orange); color: white; }
+        .save-indicator.saved { background: var(--success-green); color: white; }
+        .save-indicator.error { background: var(--danger-red); color: white; }
+        .edit-toggle-container { position: fixed; top: 90px; right: 20px; z-index: 1000; }
+        .btn-edit-toggle { padding: 12px 24px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; background: var(--success-green); color: white; }
+        .btn-edit-toggle.active { background: var(--danger-red); }
+        .handbook-section { transition: all 0.3s ease; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; }
+        .section-header .edit-btn { display: none; opacity: 0; transition: all 0.3s; }
+        .edit-mode .section-header .edit-btn { display: inline-block; opacity: 1; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="tppd-logo.png" alt="TPPD Logo" class="sidebar-logo">
+            <h2>TPPD Handbook</h2>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="dashboard.html"><span class="icon">📊</span><span>Dashboard</span></a></li>
+            <li class="nav-item"><a href="handbook.html"><span class="icon">📖</span><span>Handbook</span></a></li>
+            <li class="nav-item"><a href="contraband.html"><span class="icon">🚫</span><span>Contraband Items</span></a></li>
+            <li class="nav-item"><a href="ranks.html"><span class="icon">⭐</span><span>Ranks & Structure</span></a></li>
+            <li class="nav-item"><a href="procedures.html"><span class="icon">📋</span><span>Procedures</span></a></li>
+            <li class="nav-item"><a href="codes.html"><span class="icon">📻</span><span>Radio Codes</span></a></li>
+            <li class="nav-item"><a href="profile.html"><span class="icon">👤</span><span>My Profile</span></a></li>
+            <li class="nav-item"><a href="certs.html"><span class="icon">📜</span><span>Certifications</span></a></li>
+            <li class="nav-divider">High Command</li>
+            <li class="nav-item highcom-only"><a href="admin.html"><span class="icon">⚙️</span><span>Admin Panel</span></a></li>
+            <li class="nav-item highcom-only"><a href="users.html"><span class="icon">👥</span><span>Manage Users</span></a></li>
+            <li class="nav-item highcom-only active"><a href="edit.html"><span class="icon">✏️</span><span>Edit Handbook</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👮</div>
+                <div class="user-details">
+                    <p class="user-name">Officer Name</p>
+                    <p class="user-rank">Rank: Officer</p>
+                </div>
+            </div>
+            <button class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <header class="page-header">
+            <h1>✏️ Edit Handbook</h1>
+            <div class="header-actions">
+                <span id="editStatus" style="color: var(--text-secondary); font-size: 14px;">View Mode</span>
+            </div>
+        </header>
+        
+        <div class="edit-toggle-container">
+            <button class="btn-edit-toggle" id="editToggleBtn">Enable Edit Mode</button>
+        </div>
+        
+        <div class="handbook-content" id="handbookContent">
+            <div class="card"><p style="text-align: center; padding: 40px;">Loading handbook content...</p></div>
+        </div>
+    </main>
+    
+    <div class="save-indicator" id="saveIndicator"></div>
+    
+    <script src="login.js"></script>
+    <script src="handbook-editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPPD Police Handbook - Weapon Certifications</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .cert-card {
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .cert-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .cert-card-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+        .cert-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .cert-badge.approved {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success-green);
+        }
+        .cert-badge.pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning-orange);
+        }
+        .cert-badge.available {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--secondary-blue);
+        }
+        .cert-badge.denied {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger-red);
+        }
+        .cert-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .cert-weapons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .cert-weapons span {
+            background: var(--card-bg);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-primary);
+        }
+        .current-rank-box {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8860b 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            color: var(--dark-bg);
+        }
+        .current-rank-box h3 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+        .current-rank-box p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        .info-box {
+            background: var(--dark-bg);
+            border-left: 4px solid var(--secondary-blue);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        .info-box p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        .info-box.danger {
+            border-left-color: var(--danger-red);
+        }
+        .info-box.warning {
+            border-left-color: var(--warning-orange);
+        }
+        .request-form {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+        .request-form h3 {
+            margin: 0 0 20px 0;
+        }
+        .weapon-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--dark-bg);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+        .weapon-checkbox:hover:not(.locked):not(.owned) {
+            border-color: var(--secondary-blue);
+        }
+        .weapon-checkbox input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .weapon-checkbox.locked {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .weapon-checkbox.owned {
+            border-color: var(--success-green);
+            background: rgba(34, 197, 94, 0.1);
+        }
+        .weapon-checkbox.pending {
+            border-color: var(--warning-orange);
+            background: rgba(245, 158, 11, 0.1);
+        }
+        .weapon-info {
+            flex: 1;
+        }
+        .weapon-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 15px;
+        }
+        .weapon-info p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .weapon-status {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+        .weapon-status.owned {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success-green);
+        }
+        .weapon-status.pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning-orange);
+        }
+        .weapon-status.available {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--secondary-blue);
+        }
+        .weapon-status.locked {
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-secondary);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: inherit;
+            min-height: 80px;
+            resize: vertical;
+        }
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+        }
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+        .section-divider span {
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+        .notification.success {
+            background: var(--success-green);
+            color: white;
+        }
+        .notification.error {
+            background: var(--danger-red);
+            color: white;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="tppd-logo.png" alt="TPPD Logo" class="sidebar-logo">
+            <h2>TPPD Handbook</h2>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="dashboard.html"><span class="icon">📊</span><span>Dashboard</span></a></li>
+            <li class="nav-item"><a href="handbook.html"><span class="icon">📖</span><span>Handbook</span></a></li>
+            <li class="nav-item"><a href="contraband.html"><span class="icon">🚫</span><span>Contraband Items</span></a></li>
+            <li class="nav-item"><a href="ranks.html"><span class="icon">⭐</span><span>Ranks & Structure</span></a></li>
+            <li class="nav-item"><a href="procedures.html"><span class="icon">📋</span><span>Procedures</span></a></li>
+            <li class="nav-item"><a href="codes.html"><span class="icon">📻</span><span>Radio Codes</span></a></li>
+            <li class="nav-item"><a href="profile.html"><span class="icon">👤</span><span>My Profile</span></a></li>
+            <li class="nav-item active"><a href="certs.html"><span class="icon">📜</span><span>Weapon Certs</span></a></li>
+            <li class="nav-divider">High Command</li>
+            <li class="nav-item highcom-only"><a href="admin.html"><span class="icon">⚙️</span><span>Admin Panel</span></a></li>
+            <li class="nav-item highcom-only"><a href="users.html"><span class="icon">👥</span><span>Manage Users</span></a></li>
+            <li class="nav-item highcom-only"><a href="edit.html"><span class="icon">✏️</span><span>Edit Handbook</span></a></li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👮</div>
+                <div class="user-details">
+                    <p class="user-name">Officer Name</p>
+                    <p class="user-rank">Rank: Officer</p>
+                </div>
+            </div>
+            <button class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <header class="page-header">
+            <h1>📜 Weapon Certifications</h1>
+        </header>
+        
+        <div class="contraband-content">
+            <!-- Current Rank -->
+            <div class="current-rank-box" id="currentRankBox">
+                <h3 id="rankTitle">Loading...</h3>
+                <p id="rankDesc">You must apply for weapon certifications even if you meet the rank requirement</p>
+            </div>
+            
+            <!-- Request Form -->
+            <div class="request-form card">
+                <h3>📝 Apply for Certifications</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                    Select the certifications you want to apply for. All applications are reviewed by High Command.
+                </p>
+                
+                <div id="weaponCheckboxes">
+                    <!-- Generated by JS -->
+                </div>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <textarea id="certNotes" placeholder="Additional notes (optional) - e.g., reason for request, training experience..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" id="submitCertBtn" onclick="submitCertRequest()">Submit Application</button>
+            </div>
+            
+            <!-- My Certifications -->
+            <div class="card" style="margin-bottom: 25px;">
+                <h3 style="margin-bottom: 20px;">✅ My Certifications</h3>
+                <div id="myCerts">
+                    <p style="color: var(--text-secondary); text-align: center; padding: 20px;">Loading...</p>
+                </div>
+            </div>
+            
+            <!-- Certification Chart -->
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">📋 Weapon Certification Requirements</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">You must APPLY and be APPROVED for each weapon certification, regardless of rank.</p>
+                
+                <div class="cert-card">
+                    <div class="cert-card-header">
+                        <h3>🔫 Pistols</h3>
+                        <span class="cert-badge available">Required Rank: All Officers</span>
+                    </div>
+                    <p class="cert-description">Colt Peacemaker, Colt 1911, and other approved handguns.</p>
+                    <div class="cert-weapons">
+                        <span>Colt Peacemaker</span>
+                        <span>Colt 1911</span>
+                        <span>Other Approved Pistols</span>
+                    </div>
+                </div>
+                
+                <div class="cert-card">
+                    <div class="cert-card-header">
+                        <h3>🔫 Shotguns</h3>
+                        <span class="cert-badge available">Required Rank: Patrolman+</span>
+                    </div>
+                    <p class="cert-description">Ithaca, Auto-5 and other approved shotguns.</p>
+                    <div class="cert-weapons">
+                        <span>Ithaca</span>
+                        <span>Auto-5</span>
+                    </div>
+                </div>
+                
+                <div class="cert-card">
+                    <div class="cert-card-header">
+                        <h3>🔫 Submachine Guns / Semi-Automatic Rifles</h3>
+                        <span class="cert-badge available">Required Rank: Senior Patrolman+</span>
+                    </div>
+                    <p class="cert-description">MP-28, MP-38, Thompson, M1 Garand, Springfield.</p>
+                    <div class="cert-weapons">
+                        <span>MP-28</span>
+                        <span>MP-38</span>
+                        <span>Thompson</span>
+                        <span>M1 Garand</span>
+                        <span>Springfield</span>
+                    </div>
+                </div>
+                
+                <div class="cert-card">
+                    <div class="cert-card-header">
+                        <h3>🔫 Automatic Rifles</h3>
+                        <span class="cert-badge available">Required Rank: Senior Corporal+</span>
+                    </div>
+                    <p class="cert-description">Lewis Gun, BAR, Burton, Chauchat, FG-42, STG-44, Fedorov, PPK-42.</p>
+                    <div class="cert-weapons">
+                        <span>Lewis Gun</span>
+                        <span>BAR</span>
+                        <span>Burton</span>
+                        <span>Chauchat</span>
+                        <span>FG-42</span>
+                        <span>STG-44</span>
+                        <span>Fedorov</span>
+                        <span>PPK-42</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Important Rules -->
+            <div class="card">
+                <h3 style="margin-bottom: 20px;">⚠️ Important Rules</h3>
+                <div class="info-box danger">
+                    <p><strong>DO NOT Patrol with any guns beside a pistol</strong>, only use high tier weapons for high risk scenarios (may be voided depending on crime severity)</p>
+                </div>
+                <div class="info-box danger">
+                    <p><strong>DO NOT Patrol with police armored helmets or armored vests</strong>, you may patrol with police patrol vest given in your police kit (may be voided depending on crime severity)</p>
+                </div>
+                <div class="info-box warning">
+                    <p><strong>If issued weaponry from the armory</strong>, such as a shotgun, it may only be used during high-risk, close-quarters scenarios, such as bank robberies.</p>
+                </div>
+                <div class="info-box">
+                    <p><strong>All weapons must coming in and out of the armory must be logged</strong>, and weapons must be returned after use.</p>
+                </div>
+                <div class="info-box warning">
+                    <p><strong>If caught using weapons without the certification</strong> you may be punished accordingly.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="login.js"></script>
+    <script>
+        const allCerts = [
+            {
+                id: 'pistol',
+                name: 'Pistol Certification',
+                desc: 'Colt Peacemaker, Colt 1911, and other approved handguns',
+                requiredRank: 'Probationary Officer',
+                weapons: ['Colt Peacemaker', 'Colt 1911', 'Other Approved Pistols']
+            },
+            {
+                id: 'shotgun',
+                name: 'Shotgun Certification',
+                desc: 'Ithaca, Auto-5 and other approved shotguns',
+                requiredRank: 'Patrolman',
+                weapons: ['Ithaca', 'Auto-5']
+            },
+            {
+                id: 'smg',
+                name: 'Submachine Gun Certification',
+                desc: 'MP-28, MP-38, Thompson',
+                requiredRank: 'Senior Patrolman',
+                weapons: ['MP-28', 'MP-38', 'Thompson']
+            },
+            {
+                id: 'semi-auto',
+                name: 'Semi-Auto Rifle Certification',
+                desc: 'M1 Garand, Springfield',
+                requiredRank: 'Senior Patrolman',
+                weapons: ['M1 Garand', 'Springfield']
+            },
+            {
+                id: 'auto-rifle',
+                name: 'Automatic Rifle Certification',
+                desc: 'Lewis Gun, BAR, Burton, Chauchat, FG-42, STG-44, Fedorov, PPK-42',
+                requiredRank: 'Senior Corporal',
+                weapons: ['Lewis Gun', 'BAR', 'Burton', 'Chauchat', 'FG-42', 'STG-44', 'Fedorov', 'PPK-42']
+            }
+        ];
+        
+        const rankOrder = [
+            'Chief', 'Deputy Chief', 'Captain', 'Lieutenant',
+            'Master Sergeant', 'Staff Sergeant', 'Sergeant',
+            'Senior Corporal', 'Corporal', 'Senior Patrolman',
+            'Patrolman', 'Probationary Officer'
+        ];
+        
+        let myCertifications = [];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            updateUserInfo();
+            loadCertifications();
+        });
+        
+        function loadCertifications() {
+            const user = getCurrentUser();
+            if (!user) return;
+            
+            const rank = user.rank;
+            const rankData = getRankColor(rank);
+            
+            document.getElementById('rankTitle').textContent = `Rank: ${rank}`;
+            
+            const box = document.getElementById('currentRankBox');
+            box.style.background = `linear-gradient(135deg, ${rankData} 0%, ${adjustColor(rankData, -30)} 100%)`;
+            
+            renderCheckboxes(rank);
+            loadMyCerts();
+        }
+        
+        function renderCheckboxes(userRank) {
+            const container = document.getElementById('weaponCheckboxes');
+            const userRankIndex = rankOrder.indexOf(userRank);
+            
+            container.innerHTML = allCerts.map(cert => {
+                const requiredIndex = rankOrder.indexOf(cert.requiredRank);
+                const canApply = userRankIndex <= requiredIndex;
+                const owned = myCertifications.some(c => c.type === cert.id && c.status === 'approved');
+                const pending = myCertifications.some(c => c.type === cert.id && c.status === 'pending');
+                
+                let statusClass = 'available';
+                let statusText = 'Available';
+                let checkboxClass = '';
+                
+                if (owned) {
+                    statusClass = 'owned';
+                    statusText = '✅ Owned';
+                    checkboxClass = 'owned';
+                } else if (pending) {
+                    statusClass = 'pending';
+                    statusText = '⏳ Pending';
+                    checkboxClass = 'pending';
+                } else if (!canApply) {
+                    statusClass = 'locked';
+                    statusText = `🔒 ${cert.requiredRank}+ Required`;
+                    checkboxClass = 'locked';
+                }
+                
+                return `
+                    <div class="weapon-checkbox ${checkboxClass}">
+                        <input type="checkbox" id="cert-${cert.id}" value="${cert.id}" ${!canApply || owned || pending ? 'disabled' : ''}>
+                        <div class="weapon-info">
+                            <h4>${cert.name}</h4>
+                            <p>${cert.desc}</p>
+                        </div>
+                        <span class="weapon-status ${statusClass}">${statusText}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        async function loadMyCerts() {
+            try {
+                const certs = await apiCall('/user/certifications');
+                myCertifications = certs || [];
+                renderMyCerts();
+                renderCheckboxes(getCurrentUser().rank);
+            } catch (error) {
+                console.error('Error loading certs:', error);
+            }
+        }
+        
+        function renderMyCerts() {
+            const container = document.getElementById('myCerts');
+            const approved = myCertifications.filter(c => c.status === 'approved');
+            const pending = myCertifications.filter(c => c.status === 'pending');
+            
+            let html = '';
+            
+            if (pending.length > 0) {
+                html += '<p style="color: var(--warning-orange); margin-bottom: 10px;">⏳ Pending Requests:</p>';
+                html += '<div class="cert-weapons" style="margin-bottom: 20px;">';
+                pending.forEach(c => {
+                    html += `<span style="background: rgba(245, 158, 11, 0.2);">${c.name}</span>`;
+                });
+                html += '</div>';
+            }
+            
+            if (approved.length > 0) {
+                html += '<p style="color: var(--success-green); margin-bottom: 10px;">✅ Approved Certifications:</p>';
+                html += '<div class="cert-weapons">';
+                approved.forEach(c => {
+                    html += `<span>${c.name}</span>`;
+                });
+                html += '</div>';
+            }
+            
+            if (approved.length === 0 && pending.length === 0) {
+                html = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">You have no certifications yet. Apply above!</p>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        async function submitCertRequest() {
+            const selected = [];
+            document.querySelectorAll('#weaponCheckboxes input:checked').forEach(cb => {
+                selected.push(cb.value);
+            });
+            
+            if (selected.length === 0) {
+                showNotification('Please select at least one certification to apply for', 'error');
+                return;
+            }
+            
+            const notes = document.getElementById('certNotes').value;
+            const user = getCurrentUser();
+            
+            try {
+                const response = await apiCall('/certifications/request', 'POST', {
+                    certifications: selected,
+                    notes: notes,
+                    username: user.username
+                });
+                
+                if (response && response.success) {
+                    showNotification('Certification request submitted!', 'success');
+                    document.getElementById('certNotes').value = '';
+                    await loadMyCerts();
+                } else {
+                    showNotification(response.error || 'Failed to submit request', 'error');
+                }
+            } catch (error) {
+                console.error('Error submitting:', error);
+                showNotification('Error submitting request', 'error');
+            }
+        }
+        
+        function getRankColor(rank) {
+            const colors = {
+                'Chief': '#ffd700',
+                'Deputy Chief': '#c0c0c0',
+                'Captain': '#cd7f32',
+                'Lieutenant': '#daa520',
+                'Master Sergeant': '#4a4a4a',
+                'Staff Sergeant': '#3a3a3a',
+                'Sergeant': '#5a5a5a',
+                'Senior Corporal': '#2d5016',
+                'Corporal': '#1d4016',
+                'Senior Patrolman': '#2d5016',
+                'Patrolman': '#1d4016',
+                'Probationary Officer': '#8b4513'
+            };
+            return colors[rank] || '#666';
+        }
+        
+        function adjustColor(hex, amount) {
+            const num = parseInt(hex.replace('#', ''), 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return '#' + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+        
+        function showNotification(message, type) {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.remove(), 3000);
+        }
+    </script>
+</body>
+</html>

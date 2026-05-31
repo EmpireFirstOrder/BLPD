@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPPD Police Handbook - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .welcome-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--dark-bg) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .welcome-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            background: var(--dark-bg);
+            border: 3px solid var(--accent-gold);
+            overflow: hidden;
+        }
+        .welcome-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .welcome-card h1 {
+            font-size: 32px;
+            margin: 0 0 10px 0;
+        }
+        .welcome-card .subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .welcome-card .user-info-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 24px;
+            background: var(--dark-bg);
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+        .welcome-card .user-info-display .rank-badge {
+            background: var(--accent-gold);
+            color: var(--dark-bg);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .announcement-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        .announcement-card h2 {
+            margin: 0 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .announcement-item {
+            padding: 20px;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary-blue);
+        }
+        .announcement-item:last-child {
+            margin-bottom: 0;
+        }
+        .announcement-item.important {
+            border-left-color: var(--warning-orange);
+            background: rgba(245, 158, 11, 0.1);
+        }
+        .announcement-item h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+        .announcement-item p {
+            margin: 0 0 10px 0;
+            color: var(--text-secondary);
+        }
+        .announcement-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .announcement-meta strong {
+            color: var(--accent-gold);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="tppd-logo.png" alt="TPPD Logo" class="sidebar-logo">
+            <h2>TPPD Handbook</h2>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="dashboard.html">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="handbook.html">
+                    <span class="icon">📖</span>
+                    <span>Handbook</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="contraband.html">
+                    <span class="icon">🚫</span>
+                    <span>Contraband Items</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="ranks.html">
+                    <span class="icon">⭐</span>
+                    <span>Ranks & Structure</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="procedures.html">
+                    <span class="icon">📋</span>
+                    <span>Procedures</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="codes.html">
+                    <span class="icon">📻</span>
+                    <span>Radio Codes</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="profile.html">
+                    <span class="icon">👤</span>
+                    <span>My Profile</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="certs.html">
+                    <span class="icon">📜</span>
+                    <span>Weapon Certs</span>
+                </a>
+            </li>
+            
+            <li class="nav-divider">High Command</li>
+            <li class="nav-item highcom-only">
+                <a href="admin.html">
+                    <span class="icon">⚙️</span>
+                    <span>Admin Panel</span>
+                </a>
+            </li>
+            <li class="nav-item highcom-only">
+                <a href="users.html">
+                    <span class="icon">👥</span>
+                    <span>Manage Users</span>
+                </a>
+            </li>
+            <li class="nav-item highcom-only">
+                <a href="edit.html">
+                    <span class="icon">✏️</span>
+                    <span>Edit Handbook</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👮</div>
+                <div class="user-details">
+                    <p class="user-name">Officer Name</p>
+                    <p class="user-rank">Rank: Officer</p>
+                </div>
+            </div>
+            <button class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <div class="welcome-card" id="welcomeSection">
+            <div class="welcome-logo" id="userAvatar">👮</div>
+            <h1 id="welcomeName">Welcome, Officer</h1>
+            <p class="subtitle" id="welcomeRank">Rank: Officer</p>
+            <div class="user-info-display">
+                <span id="userBadge">Badge: #0000</span>
+                <span class="rank-badge" id="userRankBadge">Officer</span>
+            </div>
+        </div>
+        
+        <!-- Announcements Section -->
+        <div class="announcement-card">
+            <h2>📢 Announcements</h2>
+            <div class="announcement-list" id="announcementList">
+                <div class="empty-state">Loading announcements...</div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="login.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

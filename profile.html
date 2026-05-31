@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPPD Police Handbook - My Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <img src="tppd-logo.png" alt="TPPD Logo" class="sidebar-logo">
+            <h2>TPPD Handbook</h2>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="dashboard.html"><span class="icon">📊</span><span>Dashboard</span></a></li>
+            <li class="nav-item"><a href="handbook.html"><span class="icon">📖</span><span>Handbook</span></a></li>
+            <li class="nav-item"><a href="contraband.html"><span class="icon">🚫</span><span>Contraband Items</span></a></li>
+            <li class="nav-item"><a href="ranks.html"><span class="icon">⭐</span><span>Ranks & Structure</span></a></li>
+            <li class="nav-item"><a href="procedures.html"><span class="icon">📋</span><span>Procedures</span></a></li>
+            <li class="nav-item"><a href="codes.html"><span class="icon">📻</span><span>Radio Codes</span></a></li>
+            <li class="nav-item active"><a href="profile.html"><span class="icon">👤</span><span>My Profile</span></a></li>
+            <li class="nav-item"><a href="certs.html"><span class="icon">📜</span><span>Weapon Certs</span></a></li>
+            <li class="nav-divider">High Command</li>
+            <li class="nav-item highcom-only"><a href="admin.html"><span class="icon">⚙️</span><span>Admin Panel</span></a></li>
+            <li class="nav-item highcom-only"><a href="users.html"><span class="icon">👥</span><span>Manage Users</span></a></li>
+            <li class="nav-item highcom-only"><a href="edit.html"><span class="icon">✏️</span><span>Edit Handbook</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">👮</div>
+                <div class="user-details">
+                    <p class="user-name">Officer Name</p>
+                    <p class="user-rank">Rank: Officer</p>
+                </div>
+            </div>
+            <button class="btn btn-logout">Logout</button>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <header class="page-header">
+            <h1>👤 My Profile</h1>
+            <div class="header-actions">
+                <span class="badge badge-online">● Online</span>
+            </div>
+        </header>
+        
+        <div class="profile-content">
+            <!-- Profile Header Card -->
+            <div class="card profile-header-card">
+                <div class="profile-header-layout">
+                    <div class="profile-image-section">
+                        <div class="profile-image-container">
+                            <img id="profileImage" src="https://via.placeholder.com/200?text=Officer+Photo" alt="Profile Photo" class="profile-image">
+                            <div class="profile-image-overlay">
+                                <label for="imageUpload" class="upload-label">📷 Change Photo</label>
+                                <input type="file" id="imageUpload" class="image-upload-input" accept="image/*">
+                            </div>
+                        </div>
+                        <p class="profile-image-hint">Click to upload a new profile photo</p>
+                    </div>
+                    
+                    <div class="profile-info-section">
+                        <h2>Officer Profile</h2>
+                        <div class="profile-info-grid">
+                            <div class="info-item">
+                                <label>Badge Number</label>
+                                <p id="badgeNumber">CA-001</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Full Name</label>
+                                <p id="fullName">Officer Name</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Current Rank</label>
+                                <p id="currentRank">Patrolman</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Department</label>
+                                <p>Terrebonne Parish Law Enforcement</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Status</label>
+                                <p><span class="badge badge-online">● Active</span></p>
+                            </div>
+                            <div class="info-item">
+                                <label>Join Date</label>
+                                <p id="joinDate">May 31, 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Edit Profile Card -->
+            <div class="card">
+                <h2>Edit Profile Information</h2>
+                <form class="profile-form" id="profileForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="firstName" placeholder="Enter first name" value="Officer">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="lastName" placeholder="Enter last name" value="Name">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Badge Number</label>
+                            <input type="text" id="badgeInput" placeholder="e.g., CA-001" value="CA-001" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Rank</label>
+                            <input type="text" id="rankInput" placeholder="Your rank" value="Patrolman" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Bio / Notes</label>
+                        <textarea id="bioInput" placeholder="Add a personal bio or notes about yourself..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contact Information</label>
+                        <input type="text" id="contactInput" placeholder="Discord username or contact info">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                </form>
+            </div>
+            
+            <!-- Statistics Card -->
+            <div class="card">
+                <h2>Officer Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <p class="stat-label">Hours on Duty</p>
+                        <p class="stat-value">156</p>
+                    </div>
+                    <div class="stat-box">
+                        <p class="stat-label">Arrests Made</p>
+                        <p class="stat-value">42</p>
+                    </div>
+                    <div class="stat-box">
+                        <p class="stat-label">Raids Participated</p>
+                        <p class="stat-value">18</p>
+                    </div>
+                    <div class="stat-box">
+                        <p class="stat-label">Commendations</p>
+                        <p class="stat-value">5</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Certifications Card -->
+            <div class="card">
+                <h2>🎖️ Certifications & Qualifications</h2>
+                <div class="certifications-list">
+                    <div class="certification-item">
+                        <div class="cert-icon">✓</div>
+                        <div class="cert-info">
+                            <h4>Basic Police Training</h4>
+                            <p>Completed: January 15, 2026</p>
+                        </div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="cert-icon">✓</div>
+                        <div class="cert-info">
+                            <h4>Firearms Certification</h4>
+                            <p>Completed: February 20, 2026</p>
+                        </div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="cert-icon">✓</div>
+                        <div class="cert-info">
+                            <h4>Raid Operations</h4>
+                            <p>Completed: March 10, 2026</p>
+                        </div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="cert-icon">⏳</div>
+                        <div class="cert-info">
+                            <h4>Advanced Tactics</h4>
+                            <p>In Progress - 60% Complete</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Settings Card -->
+            <div class="card">
+                <h2>⚙️ Account Settings</h2>
+                <div class="settings-section">
+                    <h3>Password & Security</h3>
+                    <button class="btn" style="background: var(--secondary-blue); color: white; padding: 10px 20px;">Change Password</button>
+                    <button class="btn" style="background: var(--secondary-blue); color: white; padding: 10px 20px; margin-left: 10px;">Two-Factor Authentication</button>
+                </div>
+                
+                <div class="settings-section" style="margin-top: 20px;">
+                    <h3>Preferences</h3>
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <input type="checkbox" checked>
+                        <span>Receive email notifications</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                        <input type="checkbox" checked>
+                        <span>Show online status</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox">
+                        <span>Allow other officers to message me</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="login.js"></script>
+    <script src="profile-manager.js"></script>
+    <script>
+        // Profile Image Upload Handler
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('profileImage').src = event.target.result;
+                    localStorage.setItem('profileImage', event.target.result);
+                    alert('Profile photo updated successfully!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        window.addEventListener('load', function() {
+            const savedImage = localStorage.getItem('profileImage');
+            if (savedImage) {
+                document.getElementById('profileImage').src = savedImage;
+            }
+        });
+        
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const bio = document.getElementById('bioInput').value;
+            const contact = document.getElementById('contactInput').value;
+            
+            localStorage.setItem('firstName', firstName);
+            localStorage.setItem('lastName', lastName);
+            localStorage.setItem('bio', bio);
+            localStorage.setItem('contact', contact);
+            
+            document.getElementById('fullName').textContent = firstName + ' ' + lastName;
+            
+            alert('Profile updated successfully!');
+        });
+        
+        window.addEventListener('load', function() {
+            const firstName = localStorage.getItem('firstName') || 'Officer';
+            const lastName = localStorage.getItem('lastName') || 'Name';
+            const bio = localStorage.getItem('bio') || '';
+            const contact = localStorage.getItem('contact') || '';
+            
+            document.getElementById('firstName').value = firstName;
+            document.getElementById('lastName').value = lastName;
+            document.getElementById('bioInput').value = bio;
+            document.getElementById('contactInput').value = contact;
+            document.getElementById('fullName').textContent = firstName + ' ' + lastName;
+        });
+    </script>
+</body>
+</html>
